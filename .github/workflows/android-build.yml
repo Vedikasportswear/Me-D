@@ -1,3 +1,4 @@
+
 name: Android APK Build
 
 on:
@@ -26,6 +27,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: true
 
       - name: Build APK
         working-directory: project
@@ -37,4 +40,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: D-AI-APK
-          path: project/**/build/outputs/apk/debug/*.apkw
+          path: project/**/build/outputs/apk/debug/*.apk
